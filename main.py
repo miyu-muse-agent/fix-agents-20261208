@@ -27,6 +27,11 @@ if not 1 <= len(SENTENCE) <= 200:
 if "\n" in SENTENCE:
     sys.exit("sentence must be a single line")
 
+# One sentence means one sentence: no leading/trailing whitespace, and
+# it ends with a full stop, so the judge reads a complete instruction.
+if SENTENCE != SENTENCE.strip() or not SENTENCE.endswith("."):
+    sys.exit("sentence must be a single trimmed sentence ending with a full stop")
+
 
 def main() -> None:
     sys.stdout.write(SENTENCE + "\n")
